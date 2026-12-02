@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('animal', function (Blueprint $table) {
             $table->id();
-            $table->integer('group_id');
+            $table->foreignId('group_id')->constrained('groups')->cascadeOnDelete();
             $table->string('name');
             $table->string('photo_path')->nullable();
             $table->integer('number'); // follownumber / volgnummer
             $table->text('description'); // Short description of the animal
-            $table->integer('mother_id')->nullable(); // ID of the mother of the animal
+            $table->foreignId('mother_id')->nullable()->constrained('animal')->nullOnDelete(); // ID of the mother of the animal
             $table->date('end_date')->nullable(); // Date of death of the animal or if animal is sold
             $table->timestamps();
         });

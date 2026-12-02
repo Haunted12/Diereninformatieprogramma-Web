@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('pageviews', function (Blueprint $table) {
             $table->id();
             $table->string('page');
-            $table->integer('group_id');
-            $table->integer('animal_id');
+            $table->foreignId('group_id')->constrained('groups')->cascadeOnDelete();
+            $table->foreignId('animal_id')->constrained('animal')->cascadeOnDelete();
             $table->timestamp('viewed_at');
             $table->timestamps();
         });

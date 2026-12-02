@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('photos', function (Blueprint $table) {
             $table->id();
-            $table->integer('animal_id')->nullable();
-            $table->integer('group_id')->nullable();
+            $table->foreignId('animal_id')->nullable()->constrained('animal')->nullOnDelete();
+            $table->foreignId('group_id')->nullable()->constrained('groups')->nullOnDelete();
             $table->string('photo_path');
             $table->timestamps();
         });
