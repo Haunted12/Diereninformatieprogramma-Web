@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Models\Groups;
+use App\Models\Animal;
 use App\Models\Photo;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -11,14 +11,16 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class PhotoFactory extends Factory
 {
+    protected $model = Photo::class;
+
     /**
      * @return array<string, mixed>
      */
     public function definition(): array
     {
         return [
-            'animal_id' => null,
-            'group_id' => Groups::factory(),
+            'animal_id' => Animal::factory(),
+            'group_id' => null,
             'photo_path' => 'photos/'.fake()->uuid().'.jpg',
         ];
     }

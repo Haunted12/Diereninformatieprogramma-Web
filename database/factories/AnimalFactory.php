@@ -11,6 +11,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class AnimalFactory extends Factory
 {
+    protected $model = Animal::class;
+
     /**
      * @return array<string, mixed>
      */
@@ -25,5 +27,12 @@ class AnimalFactory extends Factory
             'mother_id' => null,
             'end_date' => null,
         ];
+    }
+
+    public function deceased(): static
+    {
+        return $this->state(fn (): array => [
+            'end_date' => now()->subDay()->toDateString(),
+        ]);
     }
 }

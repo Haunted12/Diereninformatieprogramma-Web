@@ -61,6 +61,37 @@ select:focus[data-flux-control] {
     @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
 }
 
+@utility portal-range {
+    @apply h-2 w-full cursor-pointer appearance-auto;
+    accent-color: #f4f4f5;
+}
+
+@utility portal-input {
+    @apply h-9 w-full rounded-lg border border-[#525252] bg-[#303030] px-[11px] text-sm tracking-[-0.2px] text-white placeholder:text-[#a8a8a8] focus:outline-none;
+    @apply aria-invalid:border-[#b52d35];
+    color-scheme: dark;
+}
+
+@utility portal-panel {
+    @apply rounded-xl border border-[#383838] bg-[#272727];
+}
+
+@utility portal-primary {
+    @apply inline-flex h-9 items-center justify-center gap-[7px] rounded-lg bg-[#f4f4f5] px-[13px] text-sm font-medium tracking-[-0.2px] text-[#171717];
+}
+
+@utility portal-secondary {
+    @apply inline-flex h-9 items-center justify-center gap-[7px] rounded-lg border border-[#525252] bg-[#2e2e2e] px-[13px] text-sm font-medium tracking-[-0.2px] text-white;
+}
+
+@utility portal-danger {
+    @apply inline-flex h-9 items-center justify-center gap-[7px] rounded-lg bg-[#b52d35] px-[13px] text-sm font-medium tracking-[-0.2px] text-white;
+}
+
+@utility portal-danger-text {
+    @apply inline-flex h-9 items-center justify-center gap-[7px] rounded-lg px-[13px] text-sm font-medium tracking-[-0.2px] text-[#ff9292];
+}
+
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
